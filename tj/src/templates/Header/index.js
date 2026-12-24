@@ -11,7 +11,7 @@ const Header = ({ activeId, menulinks })=>{
     <div className="container-fluid tj-header__inner">
       {/* Brand Logo (Left) */}
       <a href="index.html" className="tj-brand" aria-label="Telangana Jagruthi Home">
-        <img src="assets/logo/logo-english.png" alt="Telangana Jagruthi"
+        <img src={"assets/logo/logo-"+lang+".png"} alt="Telangana Jagruthi"
           className="tj-brand__logo img-fluid" width="180" height="44" decoding="async" />
       </a>
 

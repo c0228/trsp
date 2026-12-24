@@ -4,10 +4,11 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AgreementDemo from "../pages/AgreementDemo/index.js";
 
 import Home from "@Pages/Basic/Home/index.js";
-import AboutPlatform from "@Pages/Basic/AboutPlatform/index.js";
+import AboutUs from "@Pages/Basic/AboutUs/index.js";
+import ContactUs from "@Pages/Basic/ContactUs/index.js";
+
 import TenantSearch from "@Pages/Basic/TenantSearch/index.js";
 import CaseStudies from "@Pages/Basic/CaseStudies/index.js";
-import ContactUs from "@Pages/Basic/ContactUs/index.js";
 import CookiePolicy from "@Pages/Rules/CookiePolicy/index.js";
 import LegalCompliance from "@Pages/Rules/LegalCompliance/index.js";
 import OnlineRentalAgreements from "@Pages/Rules/OnlineRentalAgreements/index.js";
@@ -25,17 +26,9 @@ import Menu from "@Pages/Menu/index.js";
 export const AppRouting = ()=>{
     return (<BrowserRouter basename="/">
        <Routes>
-         <Route exact path="/rental-agreement" element={<AgreementDemo />} />
          <Route exact path="/" element={<Home/>} />
          <Route exact path="/home" element={<Home/>} />
-         <Route exact path="/about-platform" element={<AboutPlatform/>} />
-         <Route exact path="/tenant-search" element={<TenantSearch />} />
-         <Route exact path="/case-studies" element={<CaseStudies/>} />
-         <Route exact path="/cookie-policy" element={<CookiePolicy/>} />
-         <Route exact path="/legal-and-compliance" element={<LegalCompliance/>} />
-         <Route exact path="/online-rental-agreement-stamp-duty-rules" element={<OnlineRentalAgreements />} />
-         <Route exact path="/privacy-policy" element={<PrivacyPolicy/>} />
-         <Route exact path="/terms-of-use" element={<TermsOfUse/>} />
+         <Route exact path="/about-us" element={<AboutUs />} />
          <Route exact path="/contact-us" element={<ContactUs/>} />
 
          <Route exact path="/stamp-duty-calculator-bak" element={<StampDutyCalculatorBak />} />

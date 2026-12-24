@@ -7,7 +7,7 @@ import HowItWorks from "./components/HowItWorks/index.js";
 
 const Home = () =>{
  return (<div>
-  <Header menulinks={HeaderMenu} activeId="Home" />
+  <Header menulinks={HeaderMenu} activeId="home" />
   <Welcome />
   <HowItWorks />
   <Footer />

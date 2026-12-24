@@ -19,7 +19,7 @@ const Header = ({ activeId, menulinks })=>{
       <nav className="tj-nav-desktop" aria-label="Primary Navigation">
         <ul className="tj-nav-list">
           {(HeaderData?.menus?.[lang] || HeaderData?.menus.en).map((m, i) => (<li key={m.id}>
-            <a href={`#${m.id}`} className={`tj-nav-link ${i === 0 ? 'tj-nav-link--active' : ''}`}>{m.label}</a>
+            <a href={process.env.PROJECT_URL+m?.url} className={`tj-nav-link ${m.id === activeId ? 'tj-nav-link--active' : ''}`}>{m.label}</a>
           </li>))}
         </ul>
 
@@ -47,7 +47,7 @@ const Header = ({ activeId, menulinks })=>{
 
         <ul className="tj-drawer__list">
           {(HeaderData?.menus?.[lang] || HeaderData?.menus.en).map((m, i) => (<li key={m.id}>
-            <a href={`#${m.id}`} className={`tj-drawer__link ${i === 0 ? 'tj-nav-link--active' : ''}`}>{m.label}</a>
+            <a href={process.env.PROJECT_URL+m?.url} className={`tj-drawer__link ${m.id === activeId ? 'tj-nav-link--active' : ''}`}>{m.label}</a>
           </li>))}
         </ul>
 

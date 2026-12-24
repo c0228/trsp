@@ -1,133 +1,179 @@
+
 const HTMLWebpackPlugin = require('html-webpack-plugin');
-const WebpackObfuscator = require('webpack-obfuscator');
-const WebpackUtil = require('./config/webpack.utils.cjs');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const Dotenv = require('dotenv-webpack');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
 const Path = require('path');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
+const WebpackUtil = require('./config/webpack.utils.cjs');
+
+const webpackConfigAlias =
+    WebpackUtil.webpackLibraryAliasConfiguration(['e-ui-react']);
+
+const webpackAliasInfo = {
+    '@Assets': Path.resolve(__dirname, 'public/assets'),
+
+    // Main Module
+    '@MainComponents': Path.resolve(__dirname, 'src/main/components'),
+    '@MainConfig': Path.resolve(__dirname, 'src/main/config'),
+    '@MainEnums': Path.resolve(__dirname, 'src/main/enums'),
+    '@MainHooks': Path.resolve(__dirname, 'src/main/hooks'),
+    '@MainPages': Path.resolve(__dirname, 'src/main/pages'),
+    '@MainTemplates': Path.resolve(__dirname, 'src/main/templates'),
+    '@MainUtils': Path.resolve(__dirname, 'src/main/utils'),
+    '@MainStaticData': Path.resolve(__dirname, 'src/main/static-data'),
+
+    // Admin Module
+    '@AdminComponents': Path.resolve(__dirname, 'src/admin/components'),
+    '@AdminConfig': Path.resolve(__dirname, 'src/admin/config'),
+    '@AdminPages': Path.resolve(__dirname, 'src/admin/pages'),
+    '@AdminTemplates': Path.resolve(__dirname, 'src/admin/templates'),
+    '@AdminStaticData': Path.resolve(__dirname, 'src/admin/static-data'),
+
+    // Linked React library
+    react: Path.resolve(__dirname, 'node_modules/react'),
+};
 
 const baseUrl = '/';
 
-module.exports = (env = {}, options = {}) => {
-    // Respect the mode supplied by webpack CLI: --mode development/production.
-    const mode = options.mode || env.mode || 'development';
-    const isDevelopment = mode === 'development';
-    const isProduction = mode === 'production';
+const createTargetConfig = (
+    {
+        targetName,
+        defaultBuildType,
+        entry,
+        outputPath,
+        port,
+        extraCopyPatterns = [],
+    },
+    env = {},
+    options = {}
+) => {
 
-    const webpackConfigAlias = WebpackUtil.webpackLibraryAliasConfiguration(['e-ui-react']);
+    const isDevelopment = options.mode === 'development';
+
+    const buildType = (env && env.buildType) || defaultBuildType;
+
+    const styleHandler = isDevelopment
+        ? 'style-loader'
+        : MiniCssExtractPlugin.loader;
+
+    const copyPatterns = [
+        {
+            from: Path.join(__dirname, 'public/fonts'),
+            to: Path.join(outputPath, 'fonts'),
+            globOptions: {
+                dot: true,
+                ignore: ['**/.DS_Store'],
+            },
+            noErrorOnMissing: true,
+        },
+        ...extraCopyPatterns,
+    ];
 
     const plugins = [
         new Dotenv({
             path: Path.resolve(
                 __dirname,
-                isDevelopment ? '.env.development' : '.env.production'
+                `env/${buildType}/.env.${isDevelopment ? 'development' : 'production'}`
             ),
-            // Keep missing .env files from preventing a build. Environment variables
-            // supplied by the build environment can still be used.
+            systemvars: true,
             allowEmptyValues: true,
         }),
 
         new HTMLWebpackPlugin({
-            template: Path.resolve(__dirname, 'public', 'index.html'),
+            template: Path.resolve(__dirname, 'public/index.html'),
             filename: 'index.html',
             inject: 'body',
         }),
 
         new CopyWebpackPlugin({
-            patterns: [
-                {
-                    from: Path.resolve(__dirname, 'public', 'assets'),
-                    to: 'assets',
-                    noErrorOnMissing: true,
-                    globOptions: { dot: true },
-                },
-                {
-                    from: Path.resolve(__dirname, 'public', '.htaccess'),
-                    to: '.htaccess',
-                    noErrorOnMissing: true,
-                },
-                {
-                    from: Path.resolve(__dirname, 'nexus'),
-                    to: 'nexus',
-                    noErrorOnMissing: true,
-                    globOptions: { dot: true },
-                },
-            ],
+            patterns: copyPatterns,
         }),
     ];
 
-    // Obfuscation is intentionally limited to production builds. It increases
-    // build time and does not replace server-side security or secret management.
-    if (isProduction) {
+    if (!isDevelopment) {
         plugins.push(
-            new WebpackObfuscator(
-                {
-                    compact: true,
-                    controlFlowFlattening: false,
-                    deadCodeInjection: false,
-                    stringArray: true,
-                    rotateStringArray: true,
-                },
-                []
-            )
+            new MiniCssExtractPlugin({
+                filename: '[name].[contenthash].css',
+                chunkFilename: '[id].[contenthash].css',
+            })
         );
     }
 
     return {
-        mode,
+        name: targetName,
 
-        entry: Path.resolve(__dirname, 'src', 'index.js'),
+        mode: isDevelopment ? 'development' : 'production',
 
-        output: {
-            path: Path.resolve(__dirname, 'dist'),
-            // Keep the entry bundle named main.js while giving split vendor/other
-            // initial chunks their own filenames. A fixed 'main.js' here
-            // makes every initial chunk target the same asset.
-            filename: '[name].js',
-            chunkFilename: 'chunks/[name].[contenthash:8].js',
-            assetModuleFilename: 'assets/images/[name].[contenthash:8][ext]',
-            publicPath: baseUrl,
-            clean: true,
-        },
+        devtool: isDevelopment
+            ? 'eval-cheap-module-source-map'
+            : false,
 
         performance: {
-            hints: isProduction ? 'warning' : false,
+            hints: isDevelopment ? false : 'warning',
             maxAssetSize: 512000,
             maxEntrypointSize: 512000,
         },
 
-        devtool: isDevelopment ? 'eval-source-map' : false,
+        entry,
+
+        output: {
+            path: outputPath,
+            filename: isDevelopment
+                ? '[name].bundle.js'
+                : '[name].[contenthash].bundle.js',
+            chunkFilename: isDevelopment
+                ? '[name].chunk.js'
+                : '[name].[contenthash].chunk.js',
+            assetModuleFilename: 'assets/[name].[hash][ext]',
+            publicPath: baseUrl,
+
+            // Cleaning is handled by npm run clean.
+            // Never let one application delete the other.
+            clean: false,
+        },
 
         module: {
             rules: [
                 {
                     test: /\.txt$/i,
-                    use: 'raw-loader',
+                    type: 'asset/source',
                 },
                 {
-                    // Webpack 5 asset modules replace the older file-loader.
-                    test: /\.(png|jpe?g|gif|svg|webp|ico)$/i,
+                    test: /\.(png|jpe?g|gif|webp|svg|ico)$/i,
                     type: 'asset/resource',
                 },
                 {
+                    test: /\.(woff2?|eot|ttf|otf)$/i,
+                    type: 'asset/resource',
+                    generator: {
+                        filename: 'fonts/[name].[hash][ext]',
+                    },
+                },
+                {
                     test: /\.css$/i,
-                    use: ['style-loader', 'css-loader'],
+                    use: [styleHandler, 'css-loader'],
                 },
                 {
                     test: /\.s[ac]ss$/i,
-                    use: ['style-loader', 'css-loader', 'sass-loader'],
+                    use: [styleHandler, 'css-loader', 'sass-loader'],
                 },
                 {
-                    test: /\.m?js$/,
+                    test: /\.(m?js|jsx)$/i,
                     exclude: /node_modules/,
-                    use: {
-                        loader: 'babel-loader',
-                        options: {
-                            presets: [
-                                '@babel/preset-env',
-                                ['@babel/preset-react', { runtime: 'automatic' }],
-                            ],
+                    use: [
+                        {
+                            loader: 'babel-loader',
+                            options: {
+                                cacheDirectory: true,
+                                presets: [
+                                    '@babel/preset-env',
+                                    ['@babel/preset-react', {
+                                        runtime: 'automatic',
+                                    }],
+                                ],
+                            },
                         },
-                    },
+                    ],
                 },
             ],
         },
@@ -138,35 +184,135 @@ module.exports = (env = {}, options = {}) => {
             splitChunks: {
                 chunks: 'all',
             },
+            runtimeChunk: isDevelopment ? false : 'single',
         },
 
         resolve: {
-            // Keep this setting if e-ui-react is linked locally with npm link.
             symlinks: false,
             extensions: ['.js', '.jsx', '.mjs', '.json'],
-            alias: {
-                ...webpackConfigAlias,
-                '@Assets': Path.resolve(__dirname, 'public', 'assets'),
-                '@Components': Path.resolve(__dirname, 'src', 'components'),
-                '@Config': Path.resolve(__dirname, 'src', 'config'),
-                '@Enums': Path.resolve(__dirname, 'src', 'enums'),
-                '@Hooks': Path.resolve(__dirname, 'src', 'hooks'),
-                '@Pages': Path.resolve(__dirname, 'src', 'pages'),
-                '@Templates': Path.resolve(__dirname, 'src', 'templates'),
-                '@Utils': Path.resolve(__dirname, 'src', 'utils'),
-
-                // Helps prevent multiple React instances when e-ui-react is linked.
-                react: Path.resolve(__dirname, 'node_modules', 'react'),
-            },
+            alias: Object.assign(
+                {},
+                webpackConfigAlias,
+                webpackAliasInfo
+            ),
         },
 
         devServer: {
             historyApiFallback: true,
-            port: 7051,
+            port,
             hot: true,
+            open: false,
             static: {
                 directory: Path.resolve(__dirname, 'public'),
             },
         },
     };
+};
+
+const targets = {
+
+    // Main Website
+    main: {
+        targetName: 'main',
+        defaultBuildType: 'main',
+        entry: './src/main/index.js',
+        outputPath: Path.resolve(__dirname, 'dist'),
+        port: 7051,
+
+        extraCopyPatterns: [
+            {
+                from: Path.join(__dirname, 'public/assets'),
+                to: Path.join(__dirname, 'dist/assets'),
+                globOptions: {
+                    dot: true,
+                    ignore: ['**/.DS_Store'],
+                },
+                noErrorOnMissing: true,
+            },
+            {
+                from: Path.join(__dirname, 'public/.htaccess'),
+                to: Path.join(__dirname, 'dist'),
+                noErrorOnMissing: true,
+            },
+            {
+                from: Path.join(__dirname, 'public/robots.txt'),
+                to: Path.join(__dirname, 'dist'),
+                noErrorOnMissing: true,
+            },
+            {
+                from: Path.join(__dirname, 'public/sitemaps'),
+                to: Path.join(__dirname, 'dist/sitemaps'),
+                globOptions: {
+                    dot: true,
+                    ignore: ['**/.DS_Store'],
+                },
+                noErrorOnMissing: true,
+            },
+            {
+                from: Path.join(__dirname, 'nexus'),
+                to: Path.join(__dirname, 'dist/nexus'),
+                globOptions: {
+                    dot: true,
+                    ignore: ['**/.DS_Store'],
+                },
+                noErrorOnMissing: true,
+            },
+        ],
+    },
+
+    // Admin Panel
+    admin: {
+        targetName: 'admin',
+        defaultBuildType: 'admin',
+        entry: './src/admin/index.js',
+        outputPath: Path.resolve(__dirname, 'dist/admin'),
+        port: 7054,
+
+        extraCopyPatterns: [
+            {
+                from: Path.join(__dirname, 'public/admin-assets'),
+                to: Path.join(__dirname, 'dist/admin/assets'),
+                globOptions: {
+                    dot: true,
+                    ignore: ['**/.DS_Store'],
+                },
+                noErrorOnMissing: true,
+            },
+            {
+                from: Path.join(__dirname, 'public/.htaccess'),
+                to: Path.join(__dirname, 'dist/admin'),
+                noErrorOnMissing: true,
+            },
+        ],
+    },
+};
+
+module.exports = (env = {}, options = {}) => {
+
+    const selectedTarget = env && env.target;
+
+    if (selectedTarget) {
+        if (!targets[selectedTarget]) {
+            throw new Error(`Unknown webpack target: ${selectedTarget}`);
+        }
+
+        return createTargetConfig(
+            targets[selectedTarget],
+            env,
+            options
+        );
+    }
+
+    if (options.mode === 'development') {
+        return createTargetConfig(
+            targets.main,
+            env,
+            options
+        );
+    }
+
+    return [
+        createTargetConfig(targets.main, env, options),
+        createTargetConfig(targets.admin, env, options),
+    ];
 };

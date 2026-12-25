@@ -1,7 +1,7 @@
 import React from "react";
 import ContextProvider from 'e-ui-react';
 import { BaseProvider } from "@MainHooks/useBase/index.js";
-import  { AppRouting } from '@MainConfig/Routing.js';
+import  { AppRouting } from '@AdminConfig/Routing.js';
 import './index.css';
 
 import("react-dom/client").then((ReactDOM)=>{

@@ -19,4 +19,4 @@ export const AppRouting = ()=>{
          <Route exact path="/contact-us" element={<ContactUs/>} />
        </Routes>
     </BrowserRouter>);
-   };
+};

@@ -1,0 +1,1303 @@
+/* =========================================================================
+   Telangana Jagruthi – Events & Calendar Stylesheet (index.css)
+   Pure CSS3 + Bootstrap 5 (No JavaScript)
+   ========================================================================= */
+
+:root {
+  /* Primary Brand Colors */
+  --primary: #145A32;
+  --secondary: #2E7D32;
+  --accent: #D4A017;
+
+  /* Base Colors */
+  --white: #FFFFFF;
+  --black: #000000;
+  --background: #F5F8F5;
+
+  /* Text Colors */
+  --text-primary: #222222;
+  --text-secondary: #666666;
+  --text-light: #888888;
+
+  /* Borders & Surfaces */
+  --border: #E0E6E0;
+  --surface: #FFFFFF;
+  --surface-soft: #EDF4EE;
+
+  /* Typography */
+  --font-primary: 'Poppins', sans-serif;
+  --font-secondary: 'Noto Sans Telugu', sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-spacing: 80px;
+  --border-radius: 12px;
+}
+
+.tj-events-page {
+  font-family: var(--font-primary);
+  color: var(--text-primary);
+  background-color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.tj-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+[lang="te"] {
+  font-family: var(--font-secondary), var(--font-primary);
+}
+
+/* Shared Buttons */
+.tj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tj-btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.tj-btn-primary:hover {
+  background-color: var(--secondary);
+  color: var(--white);
+}
+
+.tj-btn-gold {
+  background-color: var(--accent);
+  color: var(--black);
+}
+
+.tj-btn-gold:hover {
+  background-color: #b88912;
+  color: var(--white);
+}
+
+.tj-btn-outline-white {
+  background-color: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.tj-btn-outline-white:hover {
+  background-color: var(--white);
+  color: var(--primary);
+  border-color: var(--white);
+}
+
+/* =========================================================================
+   5. HEADER & CSS-ONLY MOBILE NAVIGATION
+   ========================================================================= */
+.tj-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(20, 90, 50, 0.06);
+}
+
+.tj-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 16px;
+}
+
+.tj-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.tj-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.tj-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.tj-brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.tj-brand-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.tj-brand-light .tj-brand-name {
+  color: var(--white);
+}
+
+.tj-brand-light .tj-brand-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tj-nav-toggle {
+  display: none;
+}
+
+.tj-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 1.45rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.tj-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tj-nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.tj-nav-link {
+  display: inline-block;
+  padding: 8px 11px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.tj-nav-link:hover {
+  color: var(--primary);
+  background-color: var(--surface-soft);
+}
+
+.tj-nav-active {
+  color: var(--primary);
+  background-color: var(--surface-soft);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.tj-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.tj-lang-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tj-lang-active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.tj-lang-sep {
+  color: var(--text-light);
+}
+
+/* =========================================================================
+   6. HERO SECTION
+   ========================================================================= */
+.tj-events-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: var(--white);
+  padding: 64px 0 56px;
+  border-bottom: 4px solid var(--accent);
+}
+
+.tj-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(212, 160, 23, 0.18);
+  border: 1px solid rgba(212, 160, 23, 0.65);
+  color: #f7dc84;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.tj-hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  max-width: 820px;
+}
+
+.tj-hero-desc {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 720px;
+  margin-bottom: 22px;
+}
+
+.tj-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tj-breadcrumb a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.tj-breadcrumb a:hover {
+  color: #f7dc84;
+  text-decoration: underline;
+}
+
+/* =========================================================================
+   7. QUICK STATISTICS
+   ========================================================================= */
+.tj-events-stats {
+  padding: 36px 0;
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.tj-stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(20, 90, 50, 0.05);
+  height: 100%;
+}
+
+.tj-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--surface-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.tj-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tj-stat-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.tj-stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+/* =========================================================================
+   8. MAIN CALENDAR SECTION
+   ========================================================================= */
+.tj-calendar-section {
+  padding: var(--section-spacing) 0 48px;
+}
+
+.tj-section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+.tj-section-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.tj-section-heading p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.tj-calendar-wrapper {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(20, 90, 50, 0.07);
+}
+
+.tj-calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tj-calendar-month {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.tj-calendar-note {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.tj-calendar-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tj-cal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tj-cal-btn:hover {
+  background-color: var(--surface-soft);
+  border-color: var(--primary);
+}
+
+.tj-cal-today-btn {
+  border-color: var(--primary);
+}
+
+.tj-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tj-calendar-weekday {
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 10px 4px;
+  background-color: var(--surface-soft);
+  border-radius: 8px;
+}
+
+.tj-calendar-empty {
+  min-height: 76px;
+  background-color: transparent;
+}
+
+.tj-calendar-date {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tj-calendar-date:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 90, 50, 0.1);
+}
+
+.tj-past-date {
+  color: var(--text-light);
+  background-color: #fafcfa;
+}
+
+.tj-has-event {
+  background-color: var(--surface-soft);
+  border-color: rgba(46, 125, 50, 0.35);
+  color: var(--primary);
+}
+
+.tj-important-event {
+  background-color: #fdf8e7;
+  border-color: var(--accent);
+  color: #7c5b00;
+}
+
+.tj-today {
+  outline: 2px solid var(--secondary);
+  outline-offset: -2px;
+}
+
+.tj-selected-date {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(20, 90, 50, 0.25);
+}
+
+.tj-selected-date:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.tj-event-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--secondary);
+  margin-top: 6px;
+}
+
+.tj-important-event .tj-event-dot {
+  background-color: var(--accent);
+  width: 8px;
+  height: 8px;
+}
+
+.tj-selected-date .tj-event-dot {
+  background-color: var(--accent);
+}
+
+/* Legend */
+.tj-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tj-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tj-legend-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.tj-swatch-normal { background: var(--white); border: 1px solid var(--border); }
+.tj-swatch-today { background: var(--white); border: 2px solid var(--secondary); }
+.tj-swatch-event { background: var(--surface-soft); border: 1px solid var(--secondary); }
+.tj-swatch-important { background: #fdf8e7; border: 1px solid var(--accent); }
+.tj-swatch-selected { background: var(--primary); }
+.tj-swatch-past { background: #fafcfa; border: 1px solid var(--border); opacity: 0.65; }
+
+/* =========================================================================
+   9. SELECTED DATE – EVENT DETAILS
+   ========================================================================= */
+.tj-selected-date-events {
+  padding: 48px 0 var(--section-spacing);
+  background-color: var(--background);
+}
+
+.tj-selected-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.tj-selected-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.tj-selected-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.tj-selected-header p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.tj-demo-notice {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #7c5b00;
+  background-color: #fdf8e7;
+  border: 1px solid var(--accent);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.tj-event-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(20, 90, 50, 0.05);
+}
+
+.tj-event-card-important {
+  border-color: var(--accent);
+}
+
+.tj-event-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--surface-soft);
+}
+
+.tj-event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tj-event-date-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--primary);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.tj-badge-gold {
+  background-color: var(--accent);
+  color: var(--black);
+}
+
+.tj-badge-day { display: block; font-size: 1.05rem; font-weight: 700; }
+.tj-badge-month { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; }
+.tj-badge-year { display: block; font-size: 0.65rem; opacity: 0.85; }
+
+.tj-event-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tj-event-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tj-event-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--surface-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.tj-event-top-row .tj-event-category {
+  margin-bottom: 0;
+}
+
+.tj-category-gold {
+  background-color: #fdf8e7;
+  color: #7c5b00;
+  border: 1px solid var(--accent);
+}
+
+.tj-event-date-inline {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.tj-event-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.tj-event-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.tj-event-details {
+  list-style: none;
+  padding: 0;
+  margin: auto 0 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tj-event-details li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.tj-event-details i {
+  color: var(--secondary);
+}
+
+.tj-event-link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tj-event-link:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+.tj-empty-hidden {
+  display: none;
+}
+
+.tj-empty-state {
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--border-radius);
+  padding: 48px 24px;
+  margin-top: 24px;
+}
+
+/* =========================================================================
+   10 & 11. SECTOR & DISTRICT FILTERS
+   ========================================================================= */
+.tj-event-filters {
+  padding: var(--section-spacing) 0 36px;
+}
+
+.tj-filter-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tj-filter-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+.tj-filter-header span {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.tj-sector-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.tj-sector-pill {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.tj-sector-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--surface-soft);
+}
+
+.tj-sector-featured {
+  border-color: var(--accent);
+}
+
+.tj-sector-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.tj-district-filter {
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.tj-district-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.tj-district-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tj-district-summary-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tj-district-badge {
+  font-size: 0.78rem;
+  background-color: var(--surface-soft);
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tj-district-panel {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.tj-district-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.tj-district-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.tj-district-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.tj-district-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.tj-district-count {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--surface-soft);
+  color: var(--primary);
+}
+
+.tj-district-active .tj-district-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+/* =========================================================================
+   12. UPCOMING EVENTS
+   ========================================================================= */
+.tj-upcoming-events {
+  padding: 36px 0 var(--section-spacing);
+}
+
+.tj-section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.tj-section-heading-row h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 4px;
+}
+
+.tj-section-heading-row p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.tj-view-all-link {
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.tj-view-all-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================================
+   13. FEATURED EVENT
+   ========================================================================= */
+.tj-featured-event {
+  padding: 0 0 var(--section-spacing);
+}
+
+.tj-featured-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(20, 90, 50, 0.08);
+}
+
+.tj-featured-media {
+  height: 100%;
+  min-height: 320px;
+}
+
+.tj-featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tj-featured-content {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.tj-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background-color: #fdf8e7;
+  color: #7c5b00;
+  border: 1px solid var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.tj-featured-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.tj-featured-desc {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.tj-featured-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.tj-featured-meta li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.tj-featured-meta i {
+  color: var(--secondary);
+}
+
+/* =========================================================================
+   15. CTA SECTION
+   ========================================================================= */
+.tj-events-cta {
+  background: linear-gradient(120deg, var(--primary) 0%, #0e4124 100%);
+  color: var(--white);
+  padding: 56px 0;
+}
+
+.tj-cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tj-events-cta h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.tj-events-cta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.tj-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =========================================================================
+   16. FOOTER
+   ========================================================================= */
+.tj-footer {
+  background-color: #0d3b21;
+  color: rgba(255, 255, 255, 0.85);
+  padding-top: 56px;
+}
+
+.tj-footer-top {
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tj-footer-desc {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tj-social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tj-social-links a {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.tj-social-links a:hover {
+  background-color: var(--accent);
+  color: var(--black);
+}
+
+.tj-footer-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.tj-footer-list,
+.tj-footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.tj-footer-list li,
+.tj-footer-contact li {
+  margin-bottom: 9px;
+}
+
+.tj-footer-list a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+}
+
+.tj-footer-list a:hover {
+  color: var(--accent);
+}
+
+.tj-footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tj-footer-bottom {
+  padding: 20px 0;
+  font-size: 0.83rem;
+  color: rgba(255, 255, 255, 0.68);
+  text-align: center;
+}
+
+/* =========================================================================
+   17. RESPONSIVE BREAKPOINTS (Mobile, Tablet, Laptop, Desktop)
+   ========================================================================= */
+@media (max-width: 1023px) {
+  .tj-hamburger {
+    display: inline-flex;
+  }
+
+  .tj-nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    padding: 16px 20px 22px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .tj-nav-toggle:checked ~ .tj-nav {
+    display: flex;
+  }
+
+  .tj-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .tj-nav-link {
+    display: block;
+    padding: 10px 14px;
+  }
+
+  .tj-lang-switcher {
+    justify-content: center;
+  }
+
+  /* Tablet calendar cell sizing */
+  .tj-calendar-wrapper {
+    padding: 20px;
+  }
+
+  .tj-calendar-date,
+  .tj-calendar-empty {
+    min-height: 60px;
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-spacing: 52px;
+  }
+
+  .tj-events-hero {
+    padding: 44px 0 40px;
+  }
+
+  .tj-calendar-wrapper {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .tj-calendar-grid {
+    gap: 4px;
+  }
+
+  .tj-calendar-weekday {
+    font-size: 0.65rem;
+    padding: 6px 2px;
+    border-radius: 6px;
+  }
+
+  .tj-calendar-date,
+  .tj-calendar-empty {
+    min-height: 44px;
+    font-size: 0.82rem;
+    border-radius: 7px;
+  }
+
+  .tj-event-dot {
+    width: 5px;
+    height: 5px;
+    margin-top: 3px;
+  }
+
+  /* Horizontal scrolling sector pills on mobile */
+  .tj-sector-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .tj-featured-content {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .tj-container {
+    max-width: 1120px;
+  }
+
+  .tj-calendar-date,
+  .tj-calendar-empty {
+    min-height: 68px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .tj-calendar-wrapper {
+    padding: 36px;
+  }
+
+  .tj-calendar-date,
+  .tj-calendar-empty {
+    min-height: 92px;
+    font-size: 1.15rem;
+  }
+}
